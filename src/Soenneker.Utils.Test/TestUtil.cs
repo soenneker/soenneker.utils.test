@@ -22,11 +22,9 @@ public static class TestUtil
         string? fileName = null,
         string? environmentName = null)
     {
-        string cwd = Directory.GetCurrentDirectory();
-
         string basePath = string.IsNullOrEmpty(childPath)
-            ? cwd
-            : Path.Combine(cwd, childPath);
+            ? Directory.GetCurrentDirectory()
+            : Path.GetFullPath(childPath);
 
         string settingsFile = string.IsNullOrEmpty(fileName)
             ? DefaultAppSettings
